@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microfinance</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SweetAlert2 for nicer demo dialogs (UI only / HARDCODED) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Auth Card -->
+        <div class="auth-card">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="index.html" class="logo-wrapper"
+                    style="text-decoration: none; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
+                    <img src="img/logo.png" alt="Logo" class="logo">
+                    <span class="logo-text">Microfinance</span>
+                </a>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-wrapper active" id="loginForm">
+                <div class="form-header">
+                    <h1 class="form-title">Welcome back</h1>
+                    <p class="form-subtitle">Sign in to continue to your account</p>
+                </div>
+
+                <form class="form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="loginEmail" class="input-label">Email</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input type="email" id="loginEmail" class="input-field" placeholder="name@company.com"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="loginPassword" class="input-label">Password</label>
+                        </div>
+                        <div class="input-wrapper">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="loginPassword" class="input-field"
+                                placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <i data-lucide="eye" class="eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Sign in</span>
+                        <i data-lucide="arrow-right" class="btn-icon"></i>
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p class="footer-text">
+                        Don't have an account?
+                        <button class="link" onclick="switchForm('register')">Sign up</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="form-wrapper" id="registerForm">
+                <div class="form-header">
+                    <h1 class="form-title">Create account</h1>
+                    <p class="form-subtitle">Get started with your free account</p>
+                </div>
+
+                <form class="form" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label for="registerName" class="input-label">Full name</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input type="text" id="registerName" class="input-field" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerEmail" class="input-label">Email</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input type="email" id="registerEmail" class="input-field" placeholder="name@company.com"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPassword" class="input-label">Password</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="registerPassword" class="input-field"
+                                placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                                <i data-lucide="eye" class="eye-icon"></i>
+                            </button>
+                        </div>
+                        <p class="input-hint">Must be at least 8 characters and include upper, lower, number & symbol.
+                        </p>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="password-strength-bar">
+                                <div class="password-strength-bar-fill" id="passwordStrengthBar"></div>
+                            </div>
+                            <div class="password-strength-label" id="passwordStrengthLabel">
+                                Password strength: not evaluated yet
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmPassword" class="input-label">Confirm password</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="confirmPassword" class="input-field"
+                                placeholder="Confirm your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                <i data-lucide="eye" class="eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- OTP Verification Button -->
+                    <div class="input-group" id="otpSection" style="display: none;">
+                        <div class="label-row">
+                            <label class="input-label">Email Verification</label>
+                            <span class="input-hint">We've sent a code to your email</span>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="verifyEmailBtn" style="width: 100%;">
+                            <i data-lucide="shield" class="btn-icon"></i>
+                            <span>Verify Email</span>
+                        </button>
+                    </div>
+
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkbox-label">I agree to the <a href="#" class="link-inline">Terms</a> and <a
+                                href="#" class="link-inline">Privacy Policy</a></span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Create account</span>
+                        <i data-lucide="arrow-right" class="btn-icon"></i>
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p class="footer-text">
+                        Already have an account?
+                        <button class="link" onclick="switchForm('login')">Sign in</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- OTP Popup -->
+    <div class="otp-overlay" id="otpOverlay">
+        <div class="otp-popup">
+            <button class="close-otp" id="closeOtpPopup">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="otp-header">
+                <h2>Verify Your Email</h2>
+                <p>Enter the 6-digit code sent to your email</p>
+            </div>
+            <form id="otpForm">
+                <div class="otp-inputs" id="otpInputs">
+                    <!-- OTP inputs will be generated by JavaScript -->
+                </div>
+                <div class="otp-actions">
+                    <button type="submit" class="btn btn-primary" id="verifyOtpBtn">
+                        <span>Verify OTP</span>
+                        <i data-lucide="check" class="btn-icon"></i>
+                    </button>
+                    <div class="resend-otp">
+                        Didn't receive the code?
+                        <a href="#" id="resendOtp">Resend OTP</a>
+                        <span id="otpTimer" class="otp-timer"></span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/login_rbac.js"></script>
+    <script src="js/login_fallback.js"></script>
+</body>
+
+</html>
